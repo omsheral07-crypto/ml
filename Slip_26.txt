@@ -1,0 +1,41 @@
+Q1
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+df = pd.read_csv("diabetes.csv")
+X = df.drop("Outcome", axis=1)
+y = df["Outcome"]
+X_train, X_test, y_train, y_test = train_test_split(X, y)
+best_k, best_score = 1, 0
+for k in range(1, 11):
+    model = KNeighborsClassifier(n_neighbors=k)
+    model.fit(X_train, y_train)
+    score = model.score(X_test, y_test)
+    if score > best_score:
+        best_k, best_score = k, score
+print("Best K:", best_k)
+model = KNeighborsClassifier(n_neighbors=best_k)
+model.fit(X_train, y_train)
+print("Prediction:", model.predict([[5,120,70,25,80,30,0.5,35]])[0])
+
+-------------------
+
+Q2
+
+import pandas as pd
+from mlxtend.preprocessing import TransactionEncoder
+from mlxtend.frequent_patterns import apriori, association_rules
+df = pd.read_csv("Groceries_dataset.csv")
+transactions = df.iloc[:, 1:].values.tolist()
+transactions = [[str(i) for i in t if pd.notna(i)] for t in transactions]
+te = TransactionEncoder()
+data = te.fit(transactions).transform(transactions)
+df = pd.DataFrame(data, columns=te.columns_)
+freq = apriori(df, min_support=0.01, use_colnames=True)
+print("Frequent Items:")
+print(freq)
+rules = association_rules(freq, metric="confidence", min_threshold=0.3)
+print("\nItems Bought Together:")
+print(rules[['antecedents', 'consequents', 'support', 'confidence']])
+

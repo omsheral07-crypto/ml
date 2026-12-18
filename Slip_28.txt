@@ -1,0 +1,32 @@
+Q1
+
+import pandas as pd
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
+df = pd.read_csv("news.csv")
+cv = CountVectorizer()
+X = cv.fit_transform(df['News'])
+model = MultinomialNB()
+model.fit(X, df['Category'])
+news = input("Enter news: ")
+print("Category:", model.predict(cv.transform([news]))[0])
+
+---------------
+
+Q2
+
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.svm import SVC
+iris = load_iris()
+X, y = iris.data, iris.target
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+for k in ['linear', 'poly', 'rbf', 'sigmoid']:
+    model = SVC(kernel=k)
+    model.fit(X_train, y_train)
+    print(k, "Accuracy:", model.score(X_test, y_test))
+model = SVC(kernel='linear')
+model.fit(X_train, y_train)
+x = [[5.1, 3.5, 1.4, 0.2]]
+print("Flower:", iris.target_names[model.predict(x)[0]])
+

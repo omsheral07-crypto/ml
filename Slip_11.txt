@@ -1,0 +1,30 @@
+Q1
+
+import pandas as pd
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
+df = pd.read_csv("boston_houses.csv")
+X = df[['RM']]
+y = df['MEDV']
+p = PolynomialFeatures(degree=2)
+X = p.fit_transform(X)
+model = LinearRegression()
+model.fit(X, y)
+print("Price:", model.predict(p.transform([[5]]))[0])
+
+---------------
+
+Q2
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+df = pd.read_csv("banknote.csv", header=None)
+X = df.iloc[:, :-1]
+y = df.iloc[:, -1]
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+model = DecisionTreeClassifier()
+model.fit(X_train, y_train)
+for p in model.predict(X_test):
+    print("Genuine" if p == 0 else "Forged")
+

@@ -1,0 +1,34 @@
+Q1
+
+import pandas as pd
+from mlxtend.preprocessing import TransactionEncoder
+from mlxtend.frequent_patterns import apriori, association_rules
+df = pd.read_csv("Groceries_dataset.csv")
+transactions = df.iloc[:, 1:].values.tolist()
+transactions = [[str(i) for i in t if pd.notna(i)] for t in transactions]
+te = TransactionEncoder()
+data = te.fit(transactions).transform(transactions)
+df = pd.DataFrame(data, columns=te.columns_)
+freq = apriori(df, min_support=0.01, use_colnames=True)
+print("Frequent Items:")
+print(freq)
+rules = association_rules(freq, metric="confidence", min_threshold=0.3)
+print("\nItems Bought Together:")
+print(rules[['antecedents', 'consequents', 'support', 'confidence']])
+
+-------------------
+
+Q2
+
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_iris
+iris = load_iris()
+df = pd.DataFrame(iris.data, columns=iris.feature_names)
+df['Species'] = iris.target
+plt.scatter(df['sepal length (cm)'], df['sepal width (cm)'], c=df['Species'])
+plt.xlabel('Sepal Length')
+plt.ylabel('Sepal Width')
+plt.title('Iris Scatter Plot')
+plt.show()
+print(df.head())

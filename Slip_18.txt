@@ -1,0 +1,26 @@
+Q1
+
+import pandas as pd
+from sklearn.cluster import KMeans
+df = pd.read_csv("diabetes.csv")
+X = df.drop("Outcome", axis=1)
+model = KMeans(n_clusters=2, random_state=42)
+model.fit(X)
+print("Clusters:", model.labels_)
+
+------------------
+
+Q2
+
+import pandas as pd
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
+df = pd.read_csv("Position_Salaries.csv")
+X = df[['Level']]
+y = df['Salary']
+p = PolynomialFeatures(degree=2)
+X = p.fit_transform(X)
+model = LinearRegression()
+model.fit(X, y)
+print(model.predict(p.transform([[11], [12]])))
+
